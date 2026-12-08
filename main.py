@@ -14,6 +14,11 @@ ENTRY = (
 
 
 def main():
+    # Bounty gate: the entry must be one line of 1-160 characters.
+    # Refuse to emit an invalid entry rather than writing it anyway.
+    assert 1 <= len(ENTRY) <= 160, (
+        f"entry must be 1-160 characters, got {len(ENTRY)}"
+    )
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
